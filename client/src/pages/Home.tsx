@@ -141,10 +141,6 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <div className="grid gap-12 items-center lg:grid-cols-[1.1fr_0.9fr]">
             <div className="text-center lg:text-left">
-              <div className="mb-5 inline-flex items-center justify-center rounded-full border border-primary/25 bg-primary/10 px-4 py-2 text-sm font-semibold text-primary shadow-sm lg:justify-start">
-                <span className="h-2.5 w-2.5 rounded-full bg-primary mr-2" />
-                Blockchain Pulse Blog
-              </div>
               <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-6">
                 Master Blockchain & Web3 Technologies
               </h1>

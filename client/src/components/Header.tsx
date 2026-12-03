@@ -4,20 +4,11 @@ import { Button } from "@/components/ui/button";
 const navItems = [
   { label: "Home", href: "/" },
   { label: "Course", href: "/course" },
-  { label: "Blog", href: "/blog" },
   { label: "About Us", href: "/about-us" },
 ];
 
 export default function Header() {
   const [location, navigate] = useLocation();
-
-  const isNavItemActive = (href: string) => {
-    if (href === "/") return location === "/";
-    if (href === "/course") return location === "/course";
-    if (href === "/blog") return location === "/blog";
-    if (href === "/about-us") return location === "/about-us";
-    return false;
-  };
 
   const handleNavigation = (href: string) => {
     navigate(href);
@@ -56,7 +47,7 @@ export default function Header() {
 
         <nav className="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center gap-6">
           {navItems.map((item) => {
-            const isActive = isNavItemActive(item.href);
+            const isActive = location === item.href;
             return (
               <button
                 key={item.label}
@@ -94,7 +85,7 @@ export default function Header() {
       >
         <div className="container mx-auto flex items-center justify-around px-2 py-2">
           {navItems.map((item) => {
-            const isActive = isNavItemActive(item.href);
+            const isActive = location === item.href;
             return (
               <button
                 key={item.label}

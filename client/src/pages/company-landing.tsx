@@ -334,6 +334,10 @@ export default function CompanyLanding() {
             className="flex-1 relative flex items-center pt-56 pb-56 md:py-0"
             data-testid="section-course-showcase"
           >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-card/0 via-card/40 to-card/85 md:h-32"
+            />
             <div className="container relative z-10 mx-auto px-4">
               <div className="flex flex-col items-center gap-8 text-center">
                 <h1

@@ -1,3 +1,4 @@
+import { programModuleCount } from "@/data/program-modules";
 import { Button } from "@/components/ui/button";
 import { MobileScrollReveal } from "@/components/MobileScrollReveal";
 import { SectionHeadingReveal } from "@/components/SectionHeadingReveal";
@@ -6,7 +7,7 @@ import { Check } from "lucide-react";
 const benefits = [
   "Get notified when applications open",
   "Unlock early-bird discounted pricing",
-  "Full course access (10 modules)",
+  `Full course access (${programModuleCount} modules)`,
   "Step-by-step downloadable videos",
   "Community access & live support",
   "Certificate of completion",

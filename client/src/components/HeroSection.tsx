@@ -1,3 +1,4 @@
+import { programModuleCount } from "@/data/program-modules";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Check } from "lucide-react";
@@ -11,7 +12,7 @@ export default function HeroSection() {
     "Downloadable videos",
     "Live Q&A",
     "Certification included",
-    "10 easy modules"
+    `${programModuleCount} easy modules`
   ];
 
   return (

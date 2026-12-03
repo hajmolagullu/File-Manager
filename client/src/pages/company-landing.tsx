@@ -6,10 +6,6 @@ import {
 import { motion, useInView } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
 import {
-  ArrowLeftRight,
-  Boxes,
-  CandlestickChart,
-  Layers,
   BarChart2,
   TrendingUp,
   Users,
@@ -25,7 +21,7 @@ import {
   MessageSquare,
   Clock,
 } from "lucide-react";
-import { SiEthereum, SiBitcoin } from "react-icons/si";
+import { programModules } from "@/data/program-modules";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import qasimPhoto from "@assets/QAsim_1780246728761.jpeg";
@@ -42,57 +38,6 @@ const moduleColors = [
   "#6366f1",
   "#14b8a6",
   "#f43f5e",
-];
-
-const roadmapModules = [
-  {
-    title: "Financial Markets",
-    topics: ["Stocks", "Commodities", "Cryptocurrencies"],
-    Icon: TrendingUp,
-    duration: "~1h",
-  },
-  {
-    title: "Blockchain Fundamentals",
-    topics: ["Blockchain & crypto", "Cryptography", "Nodes & blocks"],
-    Icon: Boxes,
-    duration: "~1h",
-  },
-  {
-    title: "Bitcoin",
-    topics: ["What is Bitcoin?", "Proof of work", "Miners & mining"],
-    Icon: SiBitcoin,
-    duration: "~1h",
-  },
-  {
-    title: "Ethereum & Smart Contracts",
-    topics: ["What is Ethereum?", "Smart contracts", "DApps & DeFi"],
-    Icon: SiEthereum,
-    duration: "~1h",
-  },
-  {
-    title: "Centralized Exchanges",
-    topics: ["What is a CEX?", "Walkthrough", "Pros and cons"],
-    Icon: CandlestickChart,
-    duration: "~1h",
-  },
-  {
-    title: "Decentralized Exchanges",
-    topics: ["What is a DEX?", "Walkthrough (practical)", "Pros and cons"],
-    Icon: ArrowLeftRight,
-    duration: "~1h",
-  },
-  {
-    title: "Important Narratives (Utilities)",
-    topics: ["Stablecoins", "Tokenization", "AI in blockchain"],
-    Icon: Layers,
-    duration: "~1h",
-  },
-  {
-    title: "Important Research Platforms",
-    topics: ["Platform walkthrough", "Crypto project analysis", "Airdrops & ICOs"],
-    Icon: Search,
-    duration: "~1h",
-  },
 ];
 
 const testimonials = [
@@ -272,7 +217,7 @@ function RoadmapGrid() {
 
   return (
     <div ref={ref} className="grid grid-cols-2 gap-3 max-w-3xl mx-auto">
-      {roadmapModules.map(({ title, topics, Icon, duration }, index) => {
+      {programModules.map(({ title, topics, Icon, duration }, index) => {
         const color = moduleColors[index % moduleColors.length];
         return (
           <motion.div
@@ -283,34 +228,35 @@ function RoadmapGrid() {
             data-testid={`roadmap-item-${index + 1}`}
           >
             <Card className="h-full bg-card/50 border border-border/50 hover-elevate transition-all duration-300">
-              <CardContent className="p-2 md:p-3">
-                <div className="flex items-start gap-1.5 md:gap-2">
-                  <div
-                    className="flex h-8 w-8 md:h-10 md:w-10 shrink-0 items-center justify-center rounded-lg"
-                    style={{
-                      background: `rgba(${hexToRgb(color)},0.12)`,
-                      border: `1px solid rgba(${hexToRgb(color)},0.35)`,
-                    }}
-                  >
-                    <Icon className="h-4 w-4 md:h-5 md:w-5" style={{ color }} />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex flex-wrap items-start justify-between gap-1 md:gap-2">
-                      <h3 className="font-semibold text-[12px] md:text-[13px] text-foreground">
-                        {title}
-                      </h3>
-                      <div className="flex items-center gap-1 text-[9px] md:text-[10px] text-muted-foreground bg-muted px-1.5 md:px-2 py-0.5 rounded-full shrink-0">
-                        <Clock className="h-2 w-2 md:h-2.5 md:w-2.5" />
-                        <span>{duration}</span>
-                      </div>
-                    </div>
-                  </div>
+              <CardContent className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1.5 p-2 md:grid-cols-[auto_minmax(0,1fr)_auto] md:p-3">
+                <div
+                  className="col-start-1 row-start-1 flex h-8 w-8 items-center justify-center self-center rounded-lg md:h-10 md:w-10"
+                  style={{
+                    background: `rgba(${hexToRgb(color)},0.12)`,
+                    border: `1px solid rgba(${hexToRgb(color)},0.35)`,
+                  }}
+                >
+                  <Icon className="h-4 w-4 md:h-5 md:w-5" style={{ color }} />
                 </div>
-                <div className="mt-2 pl-4 text-xs leading-snug text-muted-foreground">
-                  <ul className="list-disc space-y-0.5">
-                    {topics.map((topic) => <li key={topic}>{topic}</li>)}
+                <h3 className="col-start-2 row-start-1 self-center break-words text-[12px] font-semibold text-foreground md:text-[13px]">
+                  {title}
+                </h3>
+                <div className="col-start-2 row-start-2 break-words text-xs leading-snug text-muted-foreground md:col-span-2">
+                  <ul role="list" className="list-none space-y-0.5">
+                    {topics.map((topic) => (
+                      <li
+                        key={topic}
+                        className="relative pl-3 before:absolute before:left-0 before:top-[0.5em] before:h-1 before:w-1 before:rounded-full before:bg-current before:content-['']"
+                      >
+                        {topic}
+                      </li>
+                    ))}
                   </ul>
-                  <p className="mt-0.5">&amp; more</p>
+                  <p className="mt-0.5 pl-3">&amp; more</p>
+                </div>
+                <div className="col-start-2 row-start-3 flex items-center gap-1 justify-self-start rounded-full bg-muted px-1.5 py-0.5 text-[9px] text-muted-foreground md:col-start-3 md:row-start-1 md:self-center md:px-2 md:text-[10px]">
+                  <Clock className="h-2 w-2 md:h-2.5 md:w-2.5" />
+                  <span>{duration}</span>
                 </div>
               </CardContent>
             </Card>

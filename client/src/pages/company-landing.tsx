@@ -6,12 +6,10 @@ import {
 import { motion, useInView } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
 import {
+  ArrowLeftRight,
   Boxes,
-  BrainCircuit,
   CandlestickChart,
   Layers,
-  Tag,
-  Scale,
   BarChart2,
   TrendingUp,
   Users,
@@ -47,14 +45,54 @@ const moduleColors = [
 ];
 
 const roadmapModules = [
-  { title: "Blockchain Fundamentals", desc: "Distributed ledgers, consensus mechanisms, and how blockchains work", Icon: Boxes, duration: "~1h" },
-  { title: "Ethereum & Smart Contracts", desc: "Accounts, gas, the EVM, and Ethereum's core architecture", Icon: SiEthereum, duration: "~1h" },
-  { title: "Bitcoin", desc: "Satoshi, history, core architecture and future", Icon: SiBitcoin, duration: "~1h" },
-  { title: "DeFi & Layer 2s", desc: "Protocols, liquidity pools, and blockchain scaling solutions", Icon: Layers, duration: "~1h" },
-  { title: "Tokenization", desc: "Asset digitization and real-world use cases", Icon: Tag, duration: "~1h" },
-  { title: "AI in Blockchains", desc: "Integrating machine learning with on-chain data and systems", Icon: BrainCircuit, duration: "~1h" },
-  { title: "Stablecoins", desc: "Mechanisms, risks, and the evolving stablecoin landscape", Icon: Scale, duration: "~1h" },
-  { title: "Exchange Tutorials", desc: "CEX vs DEX, trading mechanics, and navigating order books", Icon: CandlestickChart, duration: "~1h" },
+  {
+    title: "Financial Markets",
+    topics: ["Stocks", "Commodities", "Cryptocurrencies"],
+    Icon: TrendingUp,
+    duration: "~1h",
+  },
+  {
+    title: "Blockchain Fundamentals",
+    topics: ["Blockchain & crypto", "Cryptography", "Nodes & blocks"],
+    Icon: Boxes,
+    duration: "~1h",
+  },
+  {
+    title: "Bitcoin",
+    topics: ["What is Bitcoin?", "Proof of work", "Miners & mining"],
+    Icon: SiBitcoin,
+    duration: "~1h",
+  },
+  {
+    title: "Ethereum & Smart Contracts",
+    topics: ["What is Ethereum?", "Smart contracts", "DApps & DeFi"],
+    Icon: SiEthereum,
+    duration: "~1h",
+  },
+  {
+    title: "Centralized Exchanges",
+    topics: ["What is a CEX?", "Walkthrough", "Pros and cons"],
+    Icon: CandlestickChart,
+    duration: "~1h",
+  },
+  {
+    title: "Decentralized Exchanges",
+    topics: ["What is a DEX?", "Walkthrough (practical)", "Pros and cons"],
+    Icon: ArrowLeftRight,
+    duration: "~1h",
+  },
+  {
+    title: "Important Narratives (Utilities)",
+    topics: ["Stablecoins", "Tokenization", "AI in blockchain"],
+    Icon: Layers,
+    duration: "~1h",
+  },
+  {
+    title: "Important Research Platforms",
+    topics: ["Platform walkthrough", "Crypto project analysis", "Airdrops & ICOs"],
+    Icon: Search,
+    duration: "~1h",
+  },
 ];
 
 const testimonials = [
@@ -234,7 +272,7 @@ function RoadmapGrid() {
 
   return (
     <div ref={ref} className="grid grid-cols-2 gap-3 max-w-3xl mx-auto">
-      {roadmapModules.map(({ title, desc, Icon, duration }, index) => {
+      {roadmapModules.map(({ title, topics, Icon, duration }, index) => {
         const color = moduleColors[index % moduleColors.length];
         return (
           <motion.div
@@ -257,19 +295,22 @@ function RoadmapGrid() {
                     <Icon className="h-4 w-4 md:h-5 md:w-5" style={{ color }} />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <div className="flex flex-wrap items-start justify-between gap-1 md:gap-2 mb-0.5 md:mb-1">
-                      <h4 className="font-semibold text-[12px] md:text-[13px] text-foreground">
+                    <div className="flex flex-wrap items-start justify-between gap-1 md:gap-2">
+                      <h3 className="font-semibold text-[12px] md:text-[13px] text-foreground">
                         {title}
-                      </h4>
+                      </h3>
                       <div className="flex items-center gap-1 text-[9px] md:text-[10px] text-muted-foreground bg-muted px-1.5 md:px-2 py-0.5 rounded-full shrink-0">
                         <Clock className="h-2 w-2 md:h-2.5 md:w-2.5" />
                         <span>{duration}</span>
                       </div>
                     </div>
-                    <p className="block text-xs leading-snug text-muted-foreground">
-                      {desc}
-                    </p>
                   </div>
+                </div>
+                <div className="mt-2 pl-4 text-xs leading-snug text-muted-foreground">
+                  <ul className="list-disc space-y-0.5">
+                    {topics.map((topic) => <li key={topic}>{topic}</li>)}
+                  </ul>
+                  <p className="mt-0.5">&amp; more</p>
                 </div>
               </CardContent>
             </Card>
@@ -398,7 +439,7 @@ export default function CompanyLanding() {
                 Web3 & Blockchain Program
               </h2>
               <p className="text-base max-w-xl mx-auto mb-5" style={{ color: "#64748b" }}>
-                Learn blockchain fundamentals, Bitcoin architecture, Ethereum architecture, smart contracts and more.
+                Explore financial markets, blockchain fundamentals, crypto exchanges, and research platforms.
               </p>
             </motion.div>
 

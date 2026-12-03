@@ -2,11 +2,13 @@ import { Link, useLocation } from "wouter";
 import { SiInstagram, SiLinkedin, SiFacebook } from "react-icons/si";
 import { Shield } from "lucide-react";
 
+const xProfileUrl = "https://x.com/theblock_pulse";
+
 const socialLinks = [
-  { icon: SiFacebook, href: "https://www.facebook.com/TheBlockchainPulse", label: "Facebook" },
-  { icon: SiInstagram, href: "https://www.instagram.com/theblockchainpulse/", label: "Instagram" },
-  { icon: "X", href: "https://x.com/theblockchainpulse", label: "X (Twitter)" },
-  { icon: SiLinkedin, href: "#", label: "LinkedIn" },
+  { icon: SiFacebook, href: "https://facebook.com/theblockchainpulse", label: "Facebook" },
+  { icon: SiInstagram, href: "https://instagram.com/theblockchainpulse", label: "Instagram" },
+  { icon: "X", href: xProfileUrl, label: "X (Twitter)" },
+  { icon: SiLinkedin, href: "https://linkedin.com/in/theblockchainpulse", label: "LinkedIn" },
 ];
 
 export default function Footer() {
@@ -43,11 +45,13 @@ export default function Footer() {
               className="flex items-center gap-2 mb-4 hover:opacity-80 transition-opacity text-left"
               data-testid="button-footer-logo-home"
             >
-              <div className="flex h-9 w-9 items-center justify-center rounded-md bg-primary">
-                <svg viewBox="0 0 24 24" className="h-5 w-5 text-primary-foreground" fill="currentColor">
-                  <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
-                </svg>
-              </div>
+              <img
+                src="/company-logo.png"
+                alt=""
+                width={36}
+                height={36}
+                className="h-9 w-9 shrink-0 rounded-md object-cover"
+              />
               <div className="flex flex-col">
                 <span className="text-sm font-bold leading-tight">The Blockchain Pulse</span>
                 <span className="text-xs text-muted-foreground leading-tight">Bridging Financial Intelligence With Blockchain</span>
@@ -122,7 +126,7 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="https://x.com/theblockchainpulse" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors" data-testid="link-footer-contact">
+                <a href={xProfileUrl} target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors" data-testid="link-footer-contact">
                   Contact Us
                 </a>
               </li>

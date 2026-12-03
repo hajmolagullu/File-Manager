@@ -32,11 +32,13 @@ export default function Header() {
           className="flex items-center gap-2 hover:opacity-80 transition-opacity"
           data-testid="button-logo-home"
         >
-          <div className="flex h-9 w-9 items-center justify-center rounded-md bg-primary flex-shrink-0">
-            <svg viewBox="0 0 24 24" className="h-5 w-5 text-primary-foreground" fill="currentColor">
-              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
-            </svg>
-          </div>
+          <img
+            src="/company-logo.png"
+            alt=""
+            width={36}
+            height={36}
+            className="h-9 w-9 shrink-0 rounded-md object-cover"
+          />
           <span
             className="text-sm font-bold leading-tight text-foreground"
             data-testid="text-brand-name-mobile"

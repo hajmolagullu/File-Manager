@@ -241,7 +241,7 @@ function RoadmapGrid() {
                 <h3 className="col-start-2 row-start-1 self-center break-words text-[12px] font-semibold text-foreground md:text-[13px]">
                   {title}
                 </h3>
-                <div className="col-start-2 row-start-2 break-words text-xs leading-snug text-muted-foreground md:col-span-2">
+                <div className="col-start-2 col-end-[-1] row-start-2 break-words text-xs leading-snug text-muted-foreground">
                   <ul role="list" className="list-none space-y-0.5">
                     {topics.map((topic) => (
                       <li

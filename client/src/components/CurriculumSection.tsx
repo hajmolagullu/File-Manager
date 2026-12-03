@@ -19,7 +19,7 @@ export default function CurriculumSection() {
             Course Curriculum
           </h2>
           <p className="hidden md:block text-muted-foreground max-w-2xl mx-auto">
-            A comprehensive {programModuleCount}-module program designed to take you from
+            The program covers {programModuleCount} modules and takes you from
             blockchain beginner to confident crypto user in just 8 weeks.
           </p>
         </SectionHeadingReveal>

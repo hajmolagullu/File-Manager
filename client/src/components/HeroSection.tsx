@@ -12,7 +12,7 @@ export default function HeroSection() {
     "Downloadable videos",
     "Live Q&A",
     "Certification included",
-    `${programModuleCount} easy modules`
+    `${programModuleCount} modules`
   ];
 
   return (
